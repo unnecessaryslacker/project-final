@@ -62,8 +62,8 @@ spring:
               - email
               - profile
           vk:
-            client-id: 51562377
-            client-secret: jNM1YHQy1362Mqs49wUN
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
             client-name: Vkontakte
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
             client-authentication-method: client_secret_post
