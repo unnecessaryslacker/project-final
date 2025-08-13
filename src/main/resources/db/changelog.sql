@@ -325,7 +325,15 @@ values ('todo', 'ToDo', 3, 'in_progress,canceled|'),
        ('done', 'Done', 3, 'canceled|'),
        ('canceled', 'Canceled', 3, null);
 
---changeset ishlyakhtenkov:change_UK_USER_BELONG
 
 drop index UK_USER_BELONG;
 create unique index UK_USER_BELONG on USER_BELONG (OBJECT_ID, OBJECT_TYPE, USER_ID, USER_TYPE_CODE) where ENDPOINT is null;
+
+DELETE FROM contact
+WHERE ref_id IN (
+    SELECT id FROM reference
+    WHERE ref_type = 'CONTACT' AND code IN ('vk', 'yandex')
+);
+
+DELETE FROM reference
+WHERE ref_type = 'CONTACT' AND code IN ('vk', 'yandex');
